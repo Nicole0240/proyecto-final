@@ -14,15 +14,6 @@ library(dplyr)
 
 
 ##' 2. Configuración de directorios
-#' Revisar el directorio de trabajo
-getwd()
-#' Se revisa el directorio de trabajo para comprobar que RStudio
-#' este ubicado en la carpeta principal del proyecto.
-
-#' Definir la ubicación del archivo original
-archivo_original <- "data/raw/odepa_ene-nov-2026.csv"
-#' Se guarda la ruta del archivo original para facilitar
-#' su importacion durante el proceso de limpieza.
 
 #' Crear las carpetas necesarias para guardar los resultados
 dir.create("data/processed", recursive = TRUE, showWarnings = FALSE)
@@ -30,9 +21,9 @@ dir.create("output/figuras", recursive = TRUE, showWarnings = FALSE)
 dir.create("output/tablas", recursive = TRUE, showWarnings = FALSE)
 
 
-##' 3. Importar los datos originales
-odepa_original <- read.csv(archivo_original, stringsAsFactors = FALSE,
-  check.names = FALSE)
+##' 3. Cargar base de datos 
+odepa_original <- read.csv("data/raw/odepa_ene-nov-2026.csv",
+                           check.names = FALSE)
 #' Se importa el archivo csv de odepa y se guarda en un objeto
 #' llamado odepa_original para conservar una copia de los datos iniciales.
 #' Se utiliza check.names = FALSE para mantener los nombres originales
