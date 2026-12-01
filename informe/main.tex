@@ -1,0 +1,299 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tabularray}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{hyperref}
+\begin{document}
+
+
+
+\begin{center}
+
+% Logo institucional
+\includegraphics[width=5cm]{logo_udec.png}
+
+\vspace{0.3cm}
+
+{\large \textbf{UNIVERSIDAD DE CONCEPCIÓN}}\\[0.2cm]
+{\normalsize Escuela de Administración y Negocios}\\
+{\normalsize Ingeniería Comercial}
+
+\vspace{1.5cm}
+
+{\large \textbf{PROYECTO FINAL}}\\[0.5cm]
+
+{\LARGE \textbf{Relación entre el volumen comercializado
+y los precios promedio mayoristas de frutas y
+hortalizas en Chile}}\\[0.3cm]
+
+{\large Enero - noviembre de 2026}
+
+\vspace{0.8cm}
+
+% Resumen
+\begin{minipage}{0.85\textwidth}
+\begin{center}
+\textbf{\large RESUMEN}
+\end{center}
+
+\small
+En esta investigación se analiza la relación entre el volumen comercializado y los
+precios promedio mayoristas de frutas y hortalizas en Chile durante el periodo com-
+prendido entre enero y noviembre de 2026. Para ello, se utilizan datos provenientes
+de la Oficina de Estudios y Políticas Agrarias (ODEPA), con el propósito de describir
+el comportamiento de ambas variables e identificar posibles asociaciones entre ellas
+\end{minipage}
+
+\vfill
+
+\begin{flushleft}
+
+\textbf{Integrantes:}\\
+Nicole Jara\\
+María José Salinas\\[0.3cm]
+
+\textbf{Asignatura:}\\
+Fundamentos de Programación para Análisis Económico\\[0.3cm]
+
+\textbf{Docente:}\\
+Ariel Soto
+
+\end{flushleft}
+
+\vspace{0.5cm}
+
+Chillán, Chile\\
+Diciembre de 2026
+
+\end{center}
+
+
+\newpage
+\section{Introduction}
+El comercio mayorista de frutas y hortalizas cumple
+un papel importante en el abastecimiento de alimentos,
+ya que permite conectar la producción agrícola con
+los distintos mercados y consumidores. En este
+contexto, el volumen comercializado y los precios
+mayoristas son variables relevantes para comprender
+el comportamiento de estos mercados.
+
+La relación entre ambas variables resulta interesante
+debido a que las variaciones en la cantidad de productos
+comercializados podrían estar relacionadas con cambios
+en sus precios. Sin embargo, este comportamiento puede
+presentar diferencias dependiendo del tipo de producto
+y del subsector al que pertenece, ya sea frutas u
+hortalizas.
+
+A partir de lo anterior, esta investigación busca
+responder la siguiente pregunta: ¿Cómo se relaciona
+el volumen comercializado con el precio promedio
+mayorista de frutas y hortalizas en los mercados
+mayoristas de Chile entre enero y noviembre de 2026?
+Para ello, se utilizan datos de la Oficina de Estudios
+y Políticas Agrarias (ODEPA), mediante un análisis
+descriptivo y econométrico que permite examinar el
+comportamiento de ambas variables durante el periodo
+estudiado.
+
+\newpage
+\section{Datos}
+\label{sec:datos}
+Los datos utilizados en esta investigación provienen de la Oficina de Estudios y Políticas Agrarias (ODEPA), y contienen registros de comercialización de frutas y hortalizas en los mercados mayoristas de Chile.
+
+La información comprende el período entre el 2 de enero y el 13 de noviembre de 2026. La base de datos inicial contiene 163.400 observaciones y 15 variables, correspondientes a registros de comercialización de distintos productos y mercados mayoristas.
+
+
+La base de datos se encuentra disponible en formato CSV y
+puede consultarse en el siguiente enlace:
+
+ \url{https://datos.odepa.gob.cl/dataset/precios-mayoristas-de-frutas-y-hortalizas/resource/580beca0-e87e-4dd4-9e8a-0bd92773f4a6}.
+{ODEPA - Precios mayoristas de frutas y hortalizas 2026}.
+
+
+
+Para el análisis se consideran las siguientes variables:
+
+\begin{itemize}
+    \item \textbf{Fecha}: día en que se registra la comercialización.
+    \item \textbf{Volumen}: cantidad comercializada del producto.
+    \item \textbf{Precio promedio}: precio promedio mayorista registrado.
+    \item \textbf{Subsector}: clasificación del producto entre frutas y hortalizas.
+    \item \textbf{Producto}: identificación del producto comercializado.
+    \item \textbf{Mercado}: mercado mayorista donde se registra la comercialización.
+\end{itemize}
+
+Para preparar la base de datos, se excluyeron las observaciones con información faltante en las variables principales, fechas no válidas y registros con volúmenes o precios iguales o inferiores a cero. Después de este proceso, el análisis considera un total de [NÚMERO] observaciones.
+
+\newpage
+\section{Metodología}
+\label{sec:metodo}
+
+El desarrollo de la investigación se realizó mediante los programas R y Stata 18, utilizando herramientas de programación y análisis estadístico para preparar la información y estudiar la relación entre el volumen comercializado y los precios promedio mayoristas.
+
+En primer lugar, se realizó un proceso de preparación y limpieza de la base de datos, revisando los valores faltantes, los registros duplicados y la presencia de valores atípicos. También se verificó la coherencia de los precios y los volúmenes registrados, con el propósito de identificar posibles inconsistencias en la información.
+
+Posteriormente, mediante R se calcularon estadísticas descriptivas, incluyendo la media, mediana, desviación estándar, valores mínimos y máximos. Además, se elaboraron tablas y gráficos para comparar los resultados entre frutas y hortalizas y examinar la evolución mensual de los precios y volúmenes comercializados.
+
+Finalmente, se utilizó Stata 18 para estimar un modelo de regresión lineal mediante el método de Mínimos Cuadrados Ordinarios (MCO), con el objetivo de analizar la relación entre el volumen comercializado y el precio promedio mayorista. El modelo estimado se expresa de la siguiente manera:
+
+\begin{equation}
+    PrecioPromedio_i = \beta_0 + \beta_1 Volumen_i
+    + \varepsilon_i
+    \label{eq:modelo}
+\end{equation}
+
+Donde $PrecioPromedio_i$ corresponde al precio promedio mayorista de la observación $i$, mientras que $Volumen_i$ representa la cantidad comercializada. El parámetro $\beta_0$ corresponde a la constante del modelo y $\beta_1$ mide la variación asociada al precio promedio ante un aumento de una unidad en el volumen comercializado. Por su parte, $\varepsilon_i$ representa el término de error.
+
+La estimación considera únicamente observaciones con precios promedio y volúmenes mayores que cero, utilizando errores estándar robustos para realizar la inferencia estadística. Los resultados permiten identificar una asociación entre ambas variables, sin establecer necesariamente una relación de causalidad.
+
+\newpage
+\section{Resultados}
+\label{sec:resultados}
+
+En esta sección se presentan los principales resultados obtenidos a partir del análisis de los datos de precios mayoristas de frutas y hortalizas de ODEPA. Se consideran estadísticas descriptivas, gráficos comparativos y la estimación de un modelo de regresión lineal para examinar la relación entre el volumen comercializado y el precio promedio mayorista.
+
+\subsection{Estadísticas descriptivas}
+
+La base de datos utilizada contiene 163.400 observaciones. En términos generales, el volumen comercializado presenta una media de 954,84 y una mediana de 220, mientras que el precio promedio mayorista registra una media de 27.206,16 y una mediana de 12.000.
+
+La diferencia entre la media y la mediana en ambas variables muestra que existen observaciones con valores considerablemente superiores a los valores centrales de la distribución. Esto también se refleja en las desviaciones estándar, que alcanzan 4.953,57 para el volumen y 64.644,40 para el precio promedio.
+
+La Tabla~\ref{tab:descriptivas} presenta las principales estadísticas descriptivas de ambas variables.
+
+\begin{table}[H]
+    \centering
+    \caption{Estadísticas descriptivas del volumen y precio promedio}
+    \label{tab:descriptivas}
+    \small
+    \begin{tabular}{lrrrrrr}
+        \toprule
+        Variable & Media & Mediana & Desv. estándar & Mínimo & Máximo \\
+        \midrule
+        Volumen & 954,84 & 220 & 4.953,57 & 1 & 248.000 \\
+        Precio promedio & 27.206,16 & 12.000 & 64.644,40 & 55,5 & 990.000 \\
+        \bottomrule
+    \end{tabular}
+    
+    \vspace{0.2cm}
+    \begin{minipage}{0.9\textwidth}
+        \footnotesize
+        \textit{Nota:} Elaboración propia a partir de datos de ODEPA.
+    \end{minipage}
+\end{table}
+% Incorporar la tabla de estadísticas descriptivas.
+
+\subsection{Comparación de precios por subsector}
+Al comparar los resultados por subsector, se observa que las hortalizas y tubérculos concentran una mayor cantidad de observaciones, con 90.191 registros, mientras que las frutas presentan 73.209.
+
+Respecto al volumen comercializado, las hortalizas y tubérculos registran una mediana de 350, superior a la mediana de las frutas, que alcanza 150. Sin embargo, al analizar los precios, las frutas presentan una mediana de 15.000, mientras que las hortalizas y tubérculos registran una mediana de 9.000.
+
+Esta diferencia muestra que, durante el período analizado, las frutas presentan precios mayoristas medianos superiores a los de las hortalizas y tubérculos, aunque estos últimos registran mayores volúmenes medianos de comercialización.
+
+La Tabla~\ref{tab:subsector} presenta los resultados de esta comparación.
+\begin{table}[H]
+    \centering
+    \caption{Estadísticas descriptivas según subsector}
+    \label{tab:subsector}
+    \small
+    \begin{tabular}{lrrrr}
+        \toprule
+        Subsector & Observaciones & Volumen mediano & Precio mediano & Precio medio \\
+        \midrule
+        Frutas & 73.209 & 150 & 15.000 & 46.859,62 \\
+        Hortalizas y tubérculos & 90.191 & 350 & 9.000 & 11.253,23 \\
+        \bottomrule
+    \end{tabular}
+    
+    \vspace{0.2cm}
+    \begin{minipage}{0.9\textwidth}
+        \footnotesize
+        \textit{Nota:} Elaboración propia a partir de datos de ODEPA.
+    \end{minipage}
+\end{table}
+% Incorporar el gráfico de precios por subsector.
+
+\subsection{Evolución mensual de los precios}
+
+La Figura~\ref{fig:evolucion} presenta la evolución mensual de los precios promedio mayoristas de frutas y hortalizas entre enero y noviembre de 2026. Este gráfico permite observar los cambios en los precios durante el período analizado y comparar el comportamiento de ambos subsectores.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{grafico_evolucion_precio.png}
+    \caption{Evolución mensual de los precios mayoristas.}
+    \label{fig:evolucion}
+\end{figure}
+
+% Incorporar el gráfico de evolución mensual.
+
+
+\subsection{Relación entre volumen y precio promedio}
+
+Con el propósito de analizar la relación entre el volumen comercializado y el precio promedio mayorista, se estimó un modelo de regresión lineal mediante Mínimos Cuadrados Ordinarios (MCO), utilizando errores estándar robustos.
+
+La Tabla~\ref{tab:regresion} presenta los resultados de la estimación. El coeficiente asociado al volumen permite identificar la dirección y magnitud de la relación entre ambas variables. Además, el valor de significancia estadística permite evaluar si existe evidencia de una asociación entre el volumen comercializado y el precio promedio.
+
+\begin{table}[H]
+    \centering
+    \caption{Resultados de la regresión entre volumen y precio promedio}
+    \label{tab:regresion}
+    \begin{tabular}{lc}
+        \toprule
+        Variable & Precio promedio \\
+        \midrule
+        Volumen & Pendiente de resultados \\
+        Constante & Pendiente de resultados \\
+        \midrule
+        Observaciones & Pendiente de resultados \\
+        $R^2$ & Pendiente de resultados \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{0.2cm}
+    \begin{minipage}{0.9\textwidth}
+        \footnotesize
+        \textit{Nota:} Estimación mediante MCO con errores estándar robustos. Elaboración propia a partir de datos de ODEPA.
+    \end{minipage}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.60\textwidth]{grafico_precios_subsector.png}
+    \caption{Precio promedio mayorista según subsector.}
+    \label{fig:precios_subsector}
+\end{figure}
+
+\newpage
+\section{Conclusión}
+\label{sec:conclusion}
+
+Los resultados muestran que existe una relación negativa entre el volumen comercializado y el precio promedio mayorista de frutas y hortalizas. En términos simples, cuando aumenta el volumen, el precio tiende a disminuir. Sin embargo, el volumen explica solamente un 0,44\,\% de las variaciones observadas en los precios, por lo que su capacidad explicativa es limitada.
+
+La principal limitación del estudio es que los productos presentan distintas unidades de comercialización y el modelo no incorpora otros factores que pueden influir en los precios, como el tipo de producto, la calidad, la temporada y el mercado. Por lo tanto, los resultados permiten identificar una asociación entre las variables, pero no establecer una relación de causalidad.
+
+
+\newpage
+\section*{Declaración de autoría humana y uso de tecnologías digitales emergentes}
+
+\begin{itemize}
+    \item \textbf{Integrantes y responsabilidades:} Nicole Jara y María José Salinas. Ambas integrantes participaron en el desarrollo de la investigación, revisión de los datos, análisis de resultados y elaboración del informe.
+
+    \item \textbf{Herramienta(s) de IA utilizada(s):} ChatGPT.
+
+    \item \textbf{Para qué se usaron:} Se utilizó como herramienta de apoyo para resolver dudas sobre los comandos de Stata y R, identificar y corregir errores en el código, comprender los resultados estadísticos y mejorar la estructura del informe en LaTeX.
+
+    \item \textbf{Qué hizo el equipo:} Las integrantes realizaron el trabajo de análisis de los datos, ejecutaron los códigos en los programas correspondientes, revisaron los resultados, tomaron las decisiones metodológicas y elaboraron las conclusiones de la investigación.
+\end{itemize}
+
+\end{document}
+\end{document}
