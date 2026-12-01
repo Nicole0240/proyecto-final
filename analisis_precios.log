@@ -1,0 +1,1113 @@
+-----------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:\Users\ricar\Documents\Fund Programación\proyecto-
+> final\analisis_precios.log
+  log type:  text
+ opened on:   1 Dec 2026, 12:42:18
+
+. //Guarda los resultados y procedimientos ejecutados durante el 
+> analisis en un archivo de texto.
+. 
+. * ============================================================
+. * 4. CARGA DE LA BASE DE DATOS LIMPIA
+. * ------------------------------------------------------------
+. use "data/processed/odepa_limpio.dta" , clear 
+
+. //Carga la base de datos limpia de ODEPA en formato Stata para 
+> comenzar el analisis.
+. 
+. * ============================================================
+. * 5. DESCRIPCION GENERAL DE LA BASE DE DATOS
+. * ------------------------------------------------------------
+. describe
+
+Contains data from data/processed/odepa_limpio.dta
+ Observations:       163,400                  
+    Variables:            17                  26 Nov 2026 23:04
+-----------------------------------------------------------------
+Variable      Storage   Display    Value
+    name         type    format    label      Variable label
+-----------------------------------------------------------------
+id              long    %12.0g                
+Fecha           double  %td                   
+id_region       long    %12.0g                
+Region          str33   %-9s                  
+Mercado         str41   %-9s                  
+Subsector       str24   %-9s                  
+Producto        str20   %-9s                  
+variedad_tipo   str24   %-9s                  
+Calidad         str23   %-9s                  
+unidad_comerc~n str43   %-9s                  
+Origen          str36   %-9s                  
+Volumen         long    %12.0g                
+precio_minimo   double  %10.0g                
+precio_maximo   double  %10.0g                
+precio_promedio double  %10.0g                
+outlier_precio  long    %12.0g                
+outlier_volumen long    %12.0g                
+-----------------------------------------------------------------
+Sorted by: 
+
+. //Identifica las variables, sus tipos de datos, formatos y etiq
+> uetas.
+. count
+  163,400
+
+. //Cuenta el total de observaciones.
+. 
+. * ============================================================
+. * 6. REVISION DE LAS OBSERVACIONES
+. * ------------------------------------------------------------
+. list in 1/10
+
+     +-------------------------------------------------------+
+  1. |     id      |         Fecha      |      id_reg~n      |
+     |      1      |     02jan2026      |             5      |
+     |-------------------------------------------------------|
+     |           Region                                      |
+     |           Región de Valparaíso                        |
+     |-------------------------------------------------------|
+     |       Mercado                                         |
+     |       Femacal de La Calera                            |
+     |-------------------------------------------------------|
+     | Subsector               | Producto  | variedad_tipo   |
+     | Hortalizas y tubérculos | Acelga    | Sin especificar |
+     |-------------------------------------------------------|
+     |    Calidad     |     unidad_comercializacion          |
+     |    Primera     |     $/docena de atados (6 kilos)     |
+     |-------------------------------------------------------|
+     | Origen                | Volumen | pre~nimo | pre~ximo |
+     | Provincia de Quillota |      65 |     4000 |     4000 |
+     |-------------------------------------------------------|
+     |    precio~io     |    outlie~o     |     outlie~n     |
+     |         4000     |           0     |            0     |
+     +-------------------------------------------------------+
+
+     +-------------------------------------------------------+
+  2. |     id      |         Fecha      |      id_reg~n      |
+     |      2      |     02jan2026      |             4      |
+     |-------------------------------------------------------|
+     |           Region                                      |
+     |           Región de Coquimbo                          |
+     |-------------------------------------------------------|
+     |       Mercado                                         |
+     |       Terminal La Palmera de La Serena                |
+     |-------------------------------------------------------|
+     | Subsector               | Producto  | variedad_tipo   |
+     | Hortalizas y tubérculos | Acelga    | Sin especificar |
+     |-------------------------------------------------------|
+     |    Calidad     |     unidad_comercializacion          |
+     |    Primera     |     $/atado 1,5 a 2 kilos            |
+     |-------------------------------------------------------|
+     | Origen                | Volumen | pre~nimo | pre~ximo |
+     | Provincia del Elquí   |     840 |      500 |      600 |
+     |-------------------------------------------------------|
+     |    precio~io     |    outlie~o     |     outlie~n     |
+     |          550     |           0     |            0     |
+     +-------------------------------------------------------+
+
+     +-------------------------------------------------------+
+  3. |     id      |         Fecha      |      id_reg~n      |
+     |      3      |     02jan2026      |            13      |
+     |-------------------------------------------------------|
+     |           Region                                      |
+     |           Región Metropolitana de Santiago            |
+     |-------------------------------------------------------|
+     |       Mercado                                         |
+     |       Mercado Mayorista Lo Valledor de Santiago       |
+     |-------------------------------------------------------|
+     | Subsector               | Producto  | variedad_tipo   |
+     | Hortalizas y tubérculos | Acelga    | Sin especificar |
+     |-------------------------------------------------------|
+     |    Calidad     |     unidad_comercializacion          |
+     |    Primera     |     $/docena de atados               |
+     |-------------------------------------------------------|
+     | Origen                | Volumen | pre~nimo | pre~ximo |
+     | Región Metropolitana  |     150 |    17000 |    18000 |
+     |-------------------------------------------------------|
+     |    precio~io     |    outlie~o     |     outlie~n     |
+     |    17666.667     |           0     |            0     |
+     +-------------------------------------------------------+
+
+     +-------------------------------------------------------+
+  4. |     id      |         Fecha      |      id_reg~n      |
+     |      4      |     02jan2026      |            16      |
+     |-------------------------------------------------------|
+     |           Region                                      |
+     |           Región de Ñuble                             |
+     |-------------------------------------------------------|
+     |       Mercado                                         |
+     |       Terminal Hortofrutícola Agro Chillán            |
+     |-------------------------------------------------------|
+     | Subsector               | Producto  | variedad_tipo   |
+     | Hortalizas y tubérculos | Acelga    | Sin especificar |
+     |-------------------------------------------------------|
+     |    Calidad     |     unidad_comercializacion          |
+     |    Primera     |     $/atado 0,5 a 1 kilo             |
+     |-------------------------------------------------------|
+     | Origen                | Volumen | pre~nimo | pre~ximo |
+     | Región de Ñuble       |     140 |      550 |      600 |
+     |-------------------------------------------------------|
+     |    precio~io     |    outlie~o     |     outlie~n     |
+     |     571.4285     |           0     |            1     |
+     +-------------------------------------------------------+
+
+     +-------------------------------------------------------+
+  5. |     id      |         Fecha      |      id_reg~n      |
+     |      5      |     02jan2026      |             5      |
+     |-------------------------------------------------------|
+     |           Region                                      |
+     |           Región de Valparaíso                        |
+     |-------------------------------------------------------|
+     |       Mercado                                         |
+     |       Femacal de La Calera                            |
+     |-------------------------------------------------------|
+     | Subsector               | Producto  | variedad_tipo   |
+     | Hortalizas y tubérculos | Achicoria | Sin especificar |
+     |-------------------------------------------------------|
+     |    Calidad     |     unidad_comercializacion          |
+     |    Primera     |     $/caja 16 unidades               |
+     |-------------------------------------------------------|
+     | Origen                | Volumen | pre~nimo | pre~ximo |
+     | Provincia de Quillota |      40 |     6500 |     6500 |
+     |-------------------------------------------------------|
+     |    precio~io     |    outlie~o     |     outlie~n     |
+     |         6500     |           0     |            0     |
+     +-------------------------------------------------------+
+
+     +-------------------------------------------------------+
+  6. |     id      |         Fecha      |      id_reg~n      |
+     |      6      |     02jan2026      |            13      |
+     |-------------------------------------------------------|
+     |           Region                                      |
+     |           Región Metropolitana de Santiago            |
+     |-------------------------------------------------------|
+     |       Mercado                                         |
+     |       Vega Central Mapocho de Santiago                |
+     |-------------------------------------------------------|
+     | Subsector               | Producto  | variedad_tipo   |
+     | Hortalizas y tubérculos | Ají       | Americana (o)   |
+     |-------------------------------------------------------|
+     |    Calidad     |     unidad_comercializacion          |
+     |    Primera     |     $/caja 25 kilos                  |
+     |-------------------------------------------------------|
+     | Origen                | Volumen | pre~nimo | pre~ximo |
+     | Región de O'Higgins   |      52 |    16000 |    18000 |
+     |-------------------------------------------------------|
+     |    precio~io     |    outlie~o     |     outlie~n     |
+     |        17000     |           0     |            0     |
+     +-------------------------------------------------------+
+
+     +-------------------------------------------------------+
+  7. |     id      |         Fecha      |      id_reg~n      |
+     |      7      |     02jan2026      |             4      |
+     |-------------------------------------------------------|
+     |           Region                                      |
+     |           Región de Coquimbo                          |
+     |-------------------------------------------------------|
+     |       Mercado                                         |
+     |       Terminal La Palmera de La Serena                |
+     |-------------------------------------------------------|
+     | Subsector               | Producto  | variedad_tipo   |
+     | Hortalizas y tubérculos | Ají       | Inferno         |
+     |-------------------------------------------------------|
+     |    Calidad     |     unidad_comercializacion          |
+     |    Primera     |     $/caja 15 kilos                  |
+     |-------------------------------------------------------|
+     | Origen                | Volumen | pre~nimo | pre~ximo |
+     | Provincia de Limarí   |     300 |    25000 |    26000 |
+     |-------------------------------------------------------|
+     |    precio~io     |    outlie~o     |     outlie~n     |
+     |        25500     |           0     |            0     |
+     +-------------------------------------------------------+
+
+     +-------------------------------------------------------+
+  8. |     id      |         Fecha      |      id_reg~n      |
+     |      8      |     02jan2026      |             4      |
+     |-------------------------------------------------------|
+     |           Region                                      |
+     |           Región de Coquimbo                          |
+     |-------------------------------------------------------|
+     |       Mercado                                         |
+     |       Terminal La Palmera de La Serena                |
+     |-------------------------------------------------------|
+     | Subsector               | Producto  | variedad_tipo   |
+     | Hortalizas y tubérculos | Ají       | Inferno         |
+     |-------------------------------------------------------|
+     |    Calidad     |     unidad_comercializacion          |
+     |    Segunda     |     $/caja 15 kilos                  |
+     |-------------------------------------------------------|
+     | Origen                | Volumen | pre~nimo | pre~ximo |
+     | Provincia de Limarí   |     200 |    19000 |    20000 |
+     |-------------------------------------------------------|
+     |    precio~io     |    outlie~o     |     outlie~n     |
+     |        19500     |           0     |            0     |
+     +-------------------------------------------------------+
+
+     +-------------------------------------------------------+
+  9. |     id      |         Fecha      |      id_reg~n      |
+     |      9      |     02jan2026      |             5      |
+     |-------------------------------------------------------|
+     |           Region                                      |
+     |           Región de Valparaíso                        |
+     |-------------------------------------------------------|
+     |       Mercado                                         |
+     |       Femacal de La Calera                            |
+     |-------------------------------------------------------|
+     | Subsector               | Producto  | variedad_tipo   |
+     | Hortalizas y tubérculos | Ají       | Inferno         |
+     |-------------------------------------------------------|
+     |    Calidad     |     unidad_comercializacion          |
+     |    Primera     |     $/caja 15 kilos                  |
+     |-------------------------------------------------------|
+     | Origen                | Volumen | pre~nimo | pre~ximo |
+     | Provincia de Quillota |      45 |    30000 |    31000 |
+     |-------------------------------------------------------|
+     |    precio~io     |    outlie~o     |     outlie~n     |
+     |    30222.222     |           0     |            0     |
+     +-------------------------------------------------------+
+
+     +-------------------------------------------------------+
+ 10. |     id      |         Fecha      |      id_reg~n      |
+     |     10      |     02jan2026      |            13      |
+     |-------------------------------------------------------|
+     |           Region                                      |
+     |           Región Metropolitana de Santiago            |
+     |-------------------------------------------------------|
+     |       Mercado                                         |
+     |       Mercado Mayorista Lo Valledor de Santiago       |
+     |-------------------------------------------------------|
+     | Subsector               | Producto  | variedad_tipo   |
+     | Hortalizas y tubérculos | Ají       | Americana (o)   |
+     |-------------------------------------------------------|
+     |    Calidad     |     unidad_comercializacion          |
+     |    Primera     |     $/saco 25 kilos                  |
+     |-------------------------------------------------------|
+     | Origen                | Volumen | pre~nimo | pre~ximo |
+     | Región Metropolitana  |     145 |    18000 |    20000 |
+     |-------------------------------------------------------|
+     |    precio~io     |    outlie~o     |     outlie~n     |
+     |     19379.31     |           0     |            0     |
+     +-------------------------------------------------------+
+
+. 
+. //Permite visualizar los primeros diez registros para comprobar
+>  la informacion contenida en la base de datos.
+. 
+. 
+. list in -10/l
+
+        +---------------------------------------------------+
+163391. |        id    |        Fecha     |    id_reg~n     |
+        |    163391    |    13nov2026     |           9     |
+        |---------------------------------------------------|
+        |         Region                                    |
+        |         Región de La Araucanía                    |
+        |---------------------------------------------------|
+        |     Mercado                                       |
+        |     Vega Modelo de Temuco                         |
+        |---------------------------------------------------|
+        |   Subsector                  |   Producto         |
+        |   Frutas                     |   Granada          |
+        |---------------------------------------------------|
+        |      variedad_tipo         |       Calidad        |
+        |      Wonderfull            |       Especial       |
+        |---------------------------------------------------|
+        |             unidad_comercializacion               |
+        |             $/bandeja 10 kilos granel             |
+        |---------------------------------------------------|
+        | Origen                       | Volumen | pre~nimo |
+        | Provincia de Limarí          |      80 |    35000 |
+        |---------------------------------------------------|
+        | pre~ximo  |  precio~io  |  outlie~o  |  outlie~n  |
+        |    35000  |      35000  |         0  |         0  |
+        +---------------------------------------------------+
+
+        +---------------------------------------------------+
+163392. |        id    |        Fecha     |    id_reg~n     |
+        |    163392    |    13nov2026     |           9     |
+        |---------------------------------------------------|
+        |         Region                                    |
+        |         Región de La Araucanía                    |
+        |---------------------------------------------------|
+        |     Mercado                                       |
+        |     Vega Modelo de Temuco                         |
+        |---------------------------------------------------|
+        |   Subsector                  |   Producto         |
+        |   Hortalizas y tubérculos    |   Cebollín         |
+        |---------------------------------------------------|
+        |      variedad_tipo         |       Calidad        |
+        |      Sin especificar       |       Primera        |
+        |---------------------------------------------------|
+        |             unidad_comercializacion               |
+        |             $/docena de paquetes                  |
+        |---------------------------------------------------|
+        | Origen                       | Volumen | pre~nimo |
+        | Región de O'Higgins          |     225 |    12000 |
+        |---------------------------------------------------|
+        | pre~ximo  |  precio~io  |  outlie~o  |  outlie~n  |
+        |    12000  |      12000  |         0  |         0  |
+        +---------------------------------------------------+
+
+        +---------------------------------------------------+
+163393. |        id    |        Fecha     |    id_reg~n     |
+        |    163393    |    13nov2026     |           5     |
+        |---------------------------------------------------|
+        |         Region                                    |
+        |         Región de Valparaíso                      |
+        |---------------------------------------------------|
+        |     Mercado                                       |
+        |     Femacal de La Calera                          |
+        |---------------------------------------------------|
+        |   Subsector                  |   Producto         |
+        |   Hortalizas y tubérculos    |   Cebollín         |
+        |---------------------------------------------------|
+        |      variedad_tipo         |       Calidad        |
+        |      Sin especificar       |       Primera        |
+        |---------------------------------------------------|
+        |             unidad_comercializacion               |
+        |             $/paquete 36 unidades                 |
+        |---------------------------------------------------|
+        | Origen                       | Volumen | pre~nimo |
+        | Provincia de Quillota        |      95 |     4000 |
+        |---------------------------------------------------|
+        | pre~ximo  |  precio~io  |  outlie~o  |  outlie~n  |
+        |     4000  |       4000  |         0  |         0  |
+        +---------------------------------------------------+
+
+        +---------------------------------------------------+
+163394. |        id    |        Fecha     |    id_reg~n     |
+        |    163394    |    13nov2026     |           4     |
+        |---------------------------------------------------|
+        |         Region                                    |
+        |         Región de Coquimbo                        |
+        |---------------------------------------------------|
+        |     Mercado                                       |
+        |     Terminal La Palmera de La Serena              |
+        |---------------------------------------------------|
+        |   Subsector                  |   Producto         |
+        |   Hortalizas y tubérculos    |   Cebollín         |
+        |---------------------------------------------------|
+        |      variedad_tipo         |       Calidad        |
+        |      Sin especificar       |       Primera        |
+        |---------------------------------------------------|
+        |             unidad_comercializacion               |
+        |             $/paquete 30 unidades                 |
+        |---------------------------------------------------|
+        | Origen                       | Volumen | pre~nimo |
+        | Provincia del Elquí          |     800 |     6000 |
+        |---------------------------------------------------|
+        | pre~ximo  |  precio~io  |  outlie~o  |  outlie~n  |
+        |     6500  |       6250  |         1  |         0  |
+        +---------------------------------------------------+
+
+        +---------------------------------------------------+
+163395. |        id    |        Fecha     |    id_reg~n     |
+        |    163395    |    13nov2026     |          13     |
+        |---------------------------------------------------|
+        |         Region                                    |
+        |         Región Metropolitana de Santiago          |
+        |---------------------------------------------------|
+        |     Mercado                                       |
+        |     Vega Central Mapocho de Santiago              |
+        |---------------------------------------------------|
+        |   Subsector                  |   Producto         |
+        |   Hortalizas y tubérculos    |   Cebollín         |
+        |---------------------------------------------------|
+        |      variedad_tipo         |       Calidad        |
+        |      Sin especificar       |       Primera        |
+        |---------------------------------------------------|
+        |             unidad_comercializacion               |
+        |             $/paquete 36 unidades                 |
+        |---------------------------------------------------|
+        | Origen                       | Volumen | pre~nimo |
+        | Región Metropolitana         |     430 |     2800 |
+        |---------------------------------------------------|
+        | pre~ximo  |  precio~io  |  outlie~o  |  outlie~n  |
+        |     3000  |       2900  |         0  |         0  |
+        +---------------------------------------------------+
+
+        +---------------------------------------------------+
+163396. |        id    |        Fecha     |    id_reg~n     |
+        |    163396    |    13nov2026     |          13     |
+        |---------------------------------------------------|
+        |         Region                                    |
+        |         Región Metropolitana de Santiago          |
+        |---------------------------------------------------|
+        |     Mercado                                       |
+        |     Mercado Mayorista Lo Valledor de Santiago     |
+        |---------------------------------------------------|
+        |   Subsector                  |   Producto         |
+        |   Hortalizas y tubérculos    |   Cebollín         |
+        |---------------------------------------------------|
+        |      variedad_tipo         |       Calidad        |
+        |      Sin especificar       |       Primera        |
+        |---------------------------------------------------|
+        |             unidad_comercializacion               |
+        |             $/paquete 36 unidades                 |
+        |---------------------------------------------------|
+        | Origen                       | Volumen | pre~nimo |
+        | Región Metropolitana         |    2600 |     2700 |
+        |---------------------------------------------------|
+        | pre~ximo  |  precio~io  |  outlie~o  |  outlie~n  |
+        |     3000  |  2873.0769  |         0  |         1  |
+        +---------------------------------------------------+
+
+        +---------------------------------------------------+
+163397. |        id    |        Fecha     |    id_reg~n     |
+        |    163397    |    13nov2026     |          16     |
+        |---------------------------------------------------|
+        |         Region                                    |
+        |         Región de Ñuble                           |
+        |---------------------------------------------------|
+        |     Mercado                                       |
+        |     Terminal Hortofrutícola Agro Chillán          |
+        |---------------------------------------------------|
+        |   Subsector                  |   Producto         |
+        |   Hortalizas y tubérculos    |   Cebollín         |
+        |---------------------------------------------------|
+        |      variedad_tipo         |       Calidad        |
+        |      Sin especificar       |       Primera        |
+        |---------------------------------------------------|
+        |             unidad_comercializacion               |
+        |             $/paquete 36 unidades                 |
+        |---------------------------------------------------|
+        | Origen                       | Volumen | pre~nimo |
+        | Región Metropolitana         |     100 |     7000 |
+        |---------------------------------------------------|
+        | pre~ximo  |  precio~io  |  outlie~o  |  outlie~n  |
+        |     7000  |       7000  |         0  |         0  |
+        +---------------------------------------------------+
+
+        +---------------------------------------------------+
+163398. |        id    |        Fecha     |    id_reg~n     |
+        |    163398    |    13nov2026     |          13     |
+        |---------------------------------------------------|
+        |         Region                                    |
+        |         Región Metropolitana de Santiago          |
+        |---------------------------------------------------|
+        |     Mercado                                       |
+        |     Vega Central Mapocho de Santiago              |
+        |---------------------------------------------------|
+        |   Subsector                  |   Producto         |
+        |   Hortalizas y tubérculos    |   Cebollín         |
+        |---------------------------------------------------|
+        |      variedad_tipo         |       Calidad        |
+        |      Sin especificar       |       Segunda        |
+        |---------------------------------------------------|
+        |             unidad_comercializacion               |
+        |             $/paquete 36 unidades                 |
+        |---------------------------------------------------|
+        | Origen                       | Volumen | pre~nimo |
+        | Región Metropolitana         |     250 |     2000 |
+        |---------------------------------------------------|
+        | pre~ximo  |  precio~io  |  outlie~o  |  outlie~n  |
+        |     2200  |       2100  |         0  |         0  |
+        +---------------------------------------------------+
+
+        +---------------------------------------------------+
+163399. |        id    |        Fecha     |    id_reg~n     |
+        |    163399    |    13nov2026     |          13     |
+        |---------------------------------------------------|
+        |         Region                                    |
+        |         Región Metropolitana de Santiago          |
+        |---------------------------------------------------|
+        |     Mercado                                       |
+        |     Mercado Mayorista Lo Valledor de Santiago     |
+        |---------------------------------------------------|
+        |   Subsector                  |   Producto         |
+        |   Hortalizas y tubérculos    |   Cebollín         |
+        |---------------------------------------------------|
+        |      variedad_tipo         |       Calidad        |
+        |      Sin especificar       |       Segunda        |
+        |---------------------------------------------------|
+        |             unidad_comercializacion               |
+        |             $/paquete 36 unidades                 |
+        |---------------------------------------------------|
+        | Origen                       | Volumen | pre~nimo |
+        | Región Metropolitana         |     900 |     2000 |
+        |---------------------------------------------------|
+        | pre~ximo  |  precio~io  |  outlie~o  |  outlie~n  |
+        |     2000  |       2000  |         0  |         0  |
+        +---------------------------------------------------+
+
+        +---------------------------------------------------+
+163400. |        id    |        Fecha     |    id_reg~n     |
+        |    163400    |    13nov2026     |          15     |
+        |---------------------------------------------------|
+        |         Region                                    |
+        |         Región de Arica y Parinacota              |
+        |---------------------------------------------------|
+        |     Mercado                                       |
+        |     Agrícola del Norte S.A. de Arica              |
+        |---------------------------------------------------|
+        |   Subsector                  |   Producto         |
+        |   Hortalizas y tubérculos    |   Cebollín baby    |
+        |---------------------------------------------------|
+        |      variedad_tipo         |       Calidad        |
+        |      Sin especificar       |       Primera        |
+        |---------------------------------------------------|
+        |             unidad_comercializacion               |
+        |             $/paquete 1,5 a 2 kilos               |
+        |---------------------------------------------------|
+        | Origen                       | Volumen | pre~nimo |
+        | Región de Arica y Parinacota |     300 |     4000 |
+        |---------------------------------------------------|
+        | pre~ximo  |  precio~io  |  outlie~o  |  outlie~n  |
+        |     4500  |  4333.3333  |         0  |         0  |
+        +---------------------------------------------------+
+
+. //Permite visualizar los ultimos diez registros de la base de d
+> atos.
+. 
+. * ============================================================
+. * 7. IDENTIFICACION DE REGISTROS DUPLICADOS
+. * ------------------------------------------------------------
+. duplicates report
+
+Duplicates in terms of all variables
+
+--------------------------------------
+   Copies | Observations       Surplus
+----------+---------------------------
+        1 |       163400             0
+--------------------------------------
+
+. //Identifica observaciones duplicadas considerando todas las va
+> riables de la base de datos.
+. 
+. * ============================================================
+. * 8. IDENTIFICACION DE VALORES FALTANTES
+. * ------------------------------------------------------------
+. misstable summarize
+(variables nonmissing or string)
+
+. //Identifica las variables que presentan valores faltantes y mu
+> estra su cantidad.
+. 
+. * ============================================================
+. * 9. ESTADISTICAS DESCRIPTIVAS GENERALES
+. * ------------------------------------------------------------
+. summarize
+
+    Variable |        Obs        Mean    Std. dev.       Min     
+>    Max
+-------------+---------------------------------------------------
+> ------
+          id |    163,400     81700.5    47169.66          1     
+> 163400
+       Fecha |    163,400    24264.53    92.65703      24108     
+>  24423
+   id_region |    163,400    9.971818    3.826548          4     
+>     16
+      Region |          0
+     Mercado |          0
+-------------+---------------------------------------------------
+> ------
+   Subsector |          0
+    Producto |          0
+variedad_t~o |          0
+     Calidad |          0
+unidad_com~n |          0
+-------------+---------------------------------------------------
+> ------
+      Origen |          0
+     Volumen |    163,400    954.8404    4953.571          1     
+> 248000
+precio_min~o |    163,400    26901.82    64207.26         50     
+> 990000
+precio_max~o |    163,400    27508.92    65089.74         60     
+> 990000
+precio_pro~o |    163,400    27206.16     64644.4       55.5     
+> 990000
+-------------+---------------------------------------------------
+> ------
+outlier_pr~o |    163,400    .0188494    .1359936          0     
+>      1
+outlier_vo~n |    163,400    .0484149     .214642          0     
+>      1
+
+.  //Calcula estadisticas basicas de las variables numericas, inc
+> luyendo media, desviacion estandar, valor minimo y valor maximo
+> .
+. 
+. * ============================================================
+. * 10. ESTADISTICAS DESCRIPTIVAS DE PRECIOS Y VOLUMEN
+. * ------------------------------------------------------------
+. summarize Volumen precio_minimo precio_maximo precio_promedio, 
+> detail
+
+                           Volumen
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%           10              1
+ 5%           20              1
+10%           48              1       Obs             163,400
+25%           90              1       Sum of wgt.     163,400
+
+50%          220                      Mean           954.8404
+                        Largest       Std. dev.      4953.571
+75%          500         225000
+90%         1352         232000       Variance       2.45e+07
+95%         2500         237000       Skewness       16.54749
+99%        15000         248000       Kurtosis       404.2727
+
+                        precio_minimo
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%          250             50
+ 5%          800             60
+10%         1400             60       Obs             163,400
+25%         5000             60       Sum of wgt.     163,400
+
+50%        12000                      Mean           26901.82
+                        Largest       Std. dev.      64207.26
+75%        19100         950000
+90%        32000         966000       Variance       4.12e+09
+95%       160000         990000       Skewness       4.758449
+99%       340000         990000       Kurtosis       29.73417
+
+                        precio_maximo
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%          275             60
+ 5%          800             70
+10%         1500             70       Obs             163,400
+25%         5000             70       Sum of wgt.     163,400
+
+50%        12000                      Mean           27508.92
+                        Largest       Std. dev.      65089.74
+75%        20000         950000
+90%        32000         966000       Variance       4.24e+09
+95%       170000         990000       Skewness       4.721151
+99%       350000         990000       Kurtosis       29.11832
+
+                       precio_promedio
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     259.3733           55.5
+ 5%          800        64.1666
+10%       1440.4        64.1666       Obs             163,400
+25%         5000         64.375       Sum of wgt.     163,400
+
+50%        12000                      Mean           27206.16
+                        Largest       Std. dev.       64644.4
+75%        20000         950000
+90%        32000         966000       Variance       4.18e+09
+95%       165000         990000       Skewness       4.739135
+99%       345000         990000       Kurtosis       29.41789
+
+. //Presenta estadisticas detalladas de las  de precios y volumen
+> , incluyendo mediana,percentiles y dispersion de los datos.
+. 
+. * ============================================================
+. * 11. IDENTIFICACION Y ANALISIS DE VALORES ATIPICOS
+. * ------------------------------------------------------------
+. tabulate outlier_precio
+
+outlier_pre |
+        cio |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          0 |    160,320       98.12       98.12
+          1 |      3,080        1.88      100.00
+------------+-----------------------------------
+      Total |    163,400      100.00
+
+. //Identifica la cantidad de observaciones clasificadas como val
+> ores atipicos en los precios.
+. 
+. tabulate outlier_volumen
+
+outlier_vol |
+       umen |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          0 |    155,489       95.16       95.16
+          1 |      7,911        4.84      100.00
+------------+-----------------------------------
+      Total |    163,400      100.00
+
+. //Identifica la cantidad de observaciones clasificadas como val
+> ores atipicos en el volumen.
+. 
+. count if outlier_precio == 1
+  3,080
+
+. 
+. count if outlier_volumen == 1
+  7,911
+
+. //Calcula la cantidad total de registros identificados como ati
+> picos en cada variable.
+. 
+. * ============================================================
+. * 12. ANALISIS DE FRECUENCIAS POR REGION
+. * ------------------------------------------------------------
+. tabulate Region
+
+                           Region |      Freq.     Percent       
+>  Cum.
+----------------------------------+------------------------------
+> -----
+ Región Metropolitana de Santiago |     62,780       38.42       
+> 38.42
+     Región de Arica y Parinacota |      4,906        3.00       
+> 41.42
+               Región de Coquimbo |     19,907       12.18       
+> 53.61
+           Región de La Araucanía |     19,031       11.65       
+> 65.25
+              Región de Los Lagos |      8,837        5.41       
+> 70.66
+             Región de Valparaíso |     18,717       11.45       
+> 82.12
+                  Región de Ñuble |     10,412        6.37       
+> 88.49
+                Región del Biobío |      8,541        5.23       
+> 93.72
+                 Región del Maule |     10,269        6.28      1
+> 00.00
+----------------------------------+------------------------------
+> -----
+                            Total |    163,400      100.00
+
+. //Identifica la cantidad de registros correspondientes a cada r
+> egion.
+. 
+. 
+. * ============================================================
+. * 13. ANALISIS DE FRECUENCIAS POR MERCADO
+. * ------------------------------------------------------------
+. 
+. tabulate Mercado
+
+                                Mercado |      Freq.     Percent 
+>        Cum.
+----------------------------------------+------------------------
+> -----------
+       Agrícola del Norte S.A. de Arica |      4,906        3.00 
+>        3.00
+    Comercializadora del Agro de Limarí |      4,382        2.68 
+>        5.68
+                   Femacal de La Calera |     18,717       11.45 
+>       17.14
+        Feria Lagunitas de Puerto Montt |      8,837        5.41 
+>       22.55
+           Macroferia Regional de Talca |     10,269        6.28 
+>       28.83
+      Mapocho venta directa de Santiago |      1,095        0.67 
+>       29.50
+Mercado Mayorista Lo Valledor de Sant.. |     38,118       23.33 
+>       52.83
+   Terminal Hortofrutícola Agro Chillán |     10,412        6.37 
+>       59.20
+       Terminal La Palmera de La Serena |     15,525        9.50 
+>       68.70
+       Vega Central Mapocho de Santiago |     23,567       14.42 
+>       83.13
+                  Vega Modelo de Temuco |     19,031       11.65 
+>       94.77
+             Vega Monumental Concepción |      8,541        5.23 
+>      100.00
+----------------------------------------+------------------------
+> -----------
+                                  Total |    163,400      100.00
+
+. 
+. //Identifica la cantidad de registros correspondientes a cada m
+> ercado.
+. 
+. 
+. * ============================================================
+. * 14. ANALISIS DE FRECUENCIAS POR SUBSECTOR
+. * ------------------------------------------------------------
+. tabulate Subsector
+
+               Subsector |      Freq.     Percent        Cum.
+-------------------------+-----------------------------------
+                  Frutas |     73,209       44.80       44.80
+ Hortalizas y tubérculos |     90,191       55.20      100.00
+-------------------------+-----------------------------------
+                   Total |    163,400      100.00
+
+. // Presenta la distribucion de observaciones segun el subsector
+>  de los productos.
+. 
+. * ============================================================
+. * 15. ANALISIS DE FRECUENCIAS POR PRODUCTO
+. * ------------------------------------------------------------
+. tabulate Producto
+
+            Producto |      Freq.     Percent        Cum.
+---------------------+-----------------------------------
+              Acelga |      2,145        1.31        1.31
+           Achicoria |         50        0.03        1.34
+                 Ajo |      2,784        1.70        3.05
+                 Ají |      2,284        1.40        4.44
+            Albahaca |        645        0.39        4.84
+           Alcachofa |      1,509        0.92        5.76
+                Apio |      2,189        1.34        7.10
+        Arveja Verde |        246        0.15        7.25
+     Arándano (blue) |      1,023        0.63        7.88
+           Berenjena |      1,075        0.66        8.54
+           Betarraga |      2,735        1.67       10.21
+               Breva |          6        0.00       10.21
+Bruselas (repollito) |        234        0.14       10.36
+             Brócoli |      2,999        1.84       12.19
+              Caigua |         42        0.03       12.22
+              Camote |        258        0.16       12.38
+               Caqui |        106        0.06       12.44
+             Cebolla |      7,205        4.41       16.85
+            Cebollín |      1,966        1.20       18.05
+       Cebollín baby |         40        0.02       18.08
+              Cereza |        535        0.33       18.41
+           Chirimoya |      1,360        0.83       19.24
+              Choclo |      1,938        1.19       20.42
+          Ciboulette |        905        0.55       20.98
+            Cilantro |      1,823        1.12       22.09
+             Ciruela |        753        0.46       22.56
+                Coco |        108        0.07       22.62
+            Coliflor |      2,659        1.63       24.25
+     Corazón de apio |          1        0.00       24.25
+             Damasco |         42        0.03       24.27
+             Durazno |      1,430        0.88       25.15
+            Espinaca |      1,108        0.68       25.83
+          Espárragos |        480        0.29       26.12
+           Frambuesa |        304        0.19       26.31
+            Frutilla |      3,811        2.33       28.64
+   Fruto del paraíso |          2        0.00       28.64
+             Granada |        209        0.13       28.77
+             Guayaba |         46        0.03       28.80
+                Haba |        632        0.39       29.18
+                Higo |         47        0.03       29.21
+            Jengibre |        349        0.21       29.43
+                Kiwi |      2,076        1.27       30.70
+             Lechuga |      9,279        5.68       36.38
+               Limón |      8,812        5.39       41.77
+              Locoto |         74        0.05       41.81
+           Mandarina |      3,077        1.88       43.70
+               Mango |      2,975        1.82       45.52
+             Manzana |     10,542        6.45       51.97
+            Maracuyá |        204        0.12       52.09
+               Melón |      1,878        1.15       53.24
+           Membrillo |        524        0.32       53.56
+                Mora |         66        0.04       53.60
+             Naranja |      5,206        3.19       56.79
+            Nectarín |      2,116        1.29       58.09
+             Níspero |         22        0.01       58.10
+             Orégano |        108        0.07       58.17
+               Palta |     11,838        7.24       65.41
+                Papa |      5,222        3.20       68.61
+              Papaya |         17        0.01       68.62
+        Pepino dulce |        815        0.50       69.12
+     Pepino ensalada |      2,138        1.31       70.42
+                Pera |      4,147        2.54       72.96
+             Perejil |      1,375        0.84       73.80
+            Pimiento |      7,220        4.42       78.22
+                Piña |      3,573        2.19       80.41
+             Plátano |      3,545        2.17       82.58
+              Pomelo |        392        0.24       82.82
+      Poroto granado |        586        0.36       83.18
+        Poroto verde |      1,305        0.80       83.97
+              Puerro |        176        0.11       84.08
+            Rabanito |        187        0.11       84.20
+       Ramas de apio |         47        0.03       84.23
+             Repollo |      3,538        2.17       86.39
+              Sandia |      1,425        0.87       87.26
+              Tomate |      9,051        5.54       92.80
+               Tumbo |          4        0.00       92.80
+                Tuna |      1,270        0.78       93.58
+                 Uva |      3,023        1.85       95.43
+           Zanahoria |      3,033        1.86       97.29
+             Zapallo |      2,530        1.55       98.84
+    Zapallo italiano |      1,901        1.16      100.00
+---------------------+-----------------------------------
+               Total |    163,400      100.00
+
+. //Identifica los productos registrados  y la frecuencia de sus 
+> observaciones.
+. 
+. * ============================================================
+. * 16. ANALISIS DE FRECUENCIAS POR CALIDAD
+. * ------------------------------------------------------------
+. tabulate Calidad
+
+                Calidad |      Freq.     Percent        Cum.
+------------------------+-----------------------------------
+    1a (cosecha lavada) |        550        0.34        0.34
+           1a (cosecha) |      4,152        2.54        2.88
+     1a (guarda lavada) |        266        0.16        3.04
+            1a (guarda) |      4,117        2.52        5.56
+      1a (nueva lavada) |         56        0.03        5.59
+            1a amarillo |      2,890        1.77        7.36
+            1a nueva(o) |      2,464        1.51        8.87
+            1a plateado |      1,105        0.68        9.55
+           2a (cosecha) |        996        0.61       10.16
+            2a (guarda) |      1,132        0.69       10.85
+            2a amarillo |      1,973        1.21       12.06
+            2a nueva(o) |        856        0.52       12.58
+            2a plateado |        464        0.28       12.86
+           3a (cosecha) |        573        0.35       13.22
+            3a (guarda) |        520        0.32       13.53
+            3a amarillo |      1,365        0.84       14.37
+           3a nueva (o) |        399        0.24       14.61
+            3a plateado |        232        0.14       14.76
+           4a nueva (o) |        101        0.06       14.82
+               Banquete |         75        0.05       14.86
+             Calibre 10 |          6        0.00       14.87
+            Calibre 100 |         81        0.05       14.92
+            Calibre 120 |         43        0.03       14.94
+             Calibre 60 |         17        0.01       14.95
+             Calibre 70 |         99        0.06       15.01
+             Calibre 80 |        943        0.58       15.59
+             Calibre 88 |         76        0.05       15.64
+             Calibre 90 |        224        0.14       15.77
+                 Camote |        394        0.24       16.02
+        Camote amarillo |         99        0.06       16.08
+        Camote plateado |         51        0.03       16.11
+                 Cuarta |         93        0.06       16.16
+                  Dedos |          5        0.00       16.17
+               Especial |     13,170        8.06       24.23
+      Especial amarillo |         84        0.05       24.28
+     Especial nueva (o) |        224        0.14       24.42
+      Especial plateado |          2        0.00       24.42
+                  Extra |      3,006        1.84       26.26
+ Extra (doble especial) |      1,507        0.92       27.18
+      Extra (muy buena) |         11        0.01       27.19
+          Extra Cosecha |         11        0.01       27.19
+           Extra Guarda |         25        0.02       27.21
+        Extra nueva (o) |         90        0.06       27.26
+                 Maduro |        389        0.24       27.50
+                 Pintón |        636        0.39       27.89
+                Primera |     79,884       48.89       76.78
+         Primera Maduro |        664        0.41       77.18
+         Primera Pintón |      1,467        0.90       78.08
+          Primera Verde |         11        0.01       78.09
+                 Primor |          3        0.00       78.09
+                Segunda |     28,303       17.32       95.41
+                  Super |        275        0.17       95.58
+                Tercera |      6,880        4.21       99.79
+                  Verde |        340        0.21      100.00
+ s/e (semillón cosecha) |          1        0.00      100.00
+------------------------+-----------------------------------
+                  Total |    163,400      100.00
+
+. //Identifica la frecuencia de registros segun la calidad de los
+>  productos.
+. 
+. * ============================================================
+. * 17. REVISION DE COHERENCIA DE PRECIOS
+. * ============================================================
+. 
+. * Identificar registros donde el precio minimo supera al maximo
+. count if precio_minimo > precio_maximo
+  0
+
+. //Cuenta las observaciones donde el precio minimo es mayor que 
+> el precio maximo, permitiendo detectar posibles inconsistencias
+> .
+. 
+. * Identificar precios promedio fuera del rango minimo-maximo
+. count if precio_promedio < precio_minimo
+  0
+
+. //Cuenta los registros donde el precio promedio es inferior al 
+> precio minimo.
+. 
+. count if precio_promedio > precio_maximo
+  0
+
+. //Cuenta los registros donde el precio promedio supera al preci
+> o maximo.
+. 
+. * Revisar valores iguales a cero o negativos
+. count if precio_minimo <= 0
+  0
+
+. //Identifica registros que presentan precios minimos iguales o 
+> inferiores a cero.
+. 
+. count if precio_promedio <= 0
+  0
+
+. //Identifica registros que presentan precios promedio iguales o
+>  inferiores a cero.
+. 
+. count if precio_maximo <= 0
+  0
+
+. //Identifica registros que presentan precios maximos iguales o 
+> inferiores a cero.
+. 
+. count if Volumen <= 0
+  0
+
+. //Identifica registros que presentan volumenes iguales o inferi
+> ores a cero.
+. 
+. * ============================================================
+. * 18. ESTIMACION DEL MODELO ECONOMETRICO
+. * ============================================================
+. 
+. * Estimar la relacion entre volumen y precio promedio
+. * Se excluyen observaciones sin datos validos para ambas variab
+> les
+. regress precio_promedio Volumen if precio_promedio > 0 & Volume
+> n > 0, vce(robust)
+
+Linear regression                               Number of obs    
+>  =    163,400
+                                                F(1, 163398)     
+>  =     660.16
+                                                Prob > F         
+>  =     0.0000
+                                                R-squared        
+>  =     0.0044
+                                                Root MSE         
+>  =      64503
+
+-----------------------------------------------------------------
+> -------------
+             |               Robust
+precio_pro~o | Coefficient  std. err.      t    P>|t|     [95% co
+> n                                                              
+>  f. interval]
+-------------+---------------------------------------------------
+> -------------
+     Volumen |  -.8630145   .0335886   -25.69   0.000    -.928847
+> 4                                                              
+>     -.7971815
+       _cons |    28030.2    167.059   167.79   0.000     27702.7
+> 7                                                              
+>      28357.63
+-----------------------------------------------------------------
+> -------------
+
+. //Estima una regresion lineal para analizar la relacion entre e
+> l volumen y el precio promedio, utilizando errores estandar rob
+> ustos.
+. 
+. * Guardar los resultados de la estimacion
+. estimates store modelo1
+
+. //Almacena los resultados del modelo estimado en la memoria de 
+> Stata para utilizarlos posteriormente.
+. 
+. * ============================================================
+. * 19. GUARDAR RESULTADOS
+. * ============================================================
+. 
+. * Guardar tabla de resultados de la regresion
+. estimates save "modelo_precios.ster", replace
+file modelo_precios.ster saved
+
+. //Guarda los resultados del modelo estimado en un archivo para 
+> poder recuperarlos posteriormente.
+. 
+. * Cerrar registro de resultados
+. log close
+      name:  <unnamed>
+       log:  C:\Users\ricar\Documents\Fund Programación\proyecto-
+> final\analisis_precios.log
+  log type:  text
+ closed on:   1 Dec 2026, 12:42:21
+-----------------------------------------------------------------
