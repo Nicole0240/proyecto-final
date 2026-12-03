@@ -1,0 +1,255 @@
+
+/* ============================================================
+   PROYECTO FINAL - ODEPA
+   Presentación Quarto - Fundamentos de Programación
+   Diseño institucional UdeC - EAN
+   Colores: Azul 541C #223c6a · Amarillo 130C #e69b0a · Rojo #d21428
+   ============================================================ */
+
+
+
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@400;500;700&display=swap");
+
+:root {
+  --azul: #223c6a;
+  --azul-claro: #e8edf5;
+  --amarillo: #e69b0a;
+  --gris: #a0a0a0;
+  --texto: #1f2a3d;
+}
+
+/* 1. BASE ------------------------------------------------- */
+.reveal {
+  font-family: "Roboto", "Helvetica Neue", Arial, sans-serif;
+  font-size: 34px;                 /* base grande: se lee al proyectar */
+  color: var(--texto);
+}
+
+.reveal .slides { text-align: left; }
+
+/* Cada diapositiva: fondo blanco, franja superior con logos,
+   franja inferior azul/amarillo (como la bandera UdeC) */
+.reveal .slides > section {
+  box-sizing: border-box;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 150px 80px 70px 80px !important;
+  background-color: #ffffff;
+  color: var(--texto);
+  text-align: left;
+}
+
+/* Franja superior con los dos logos */
+.reveal .slides > section::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 112px;
+  background:
+    url("logo_udec.png") left 80px center / auto 80px no-repeat,
+    url("logo_ean.png")  right 80px center / auto 80px no-repeat,
+    #ffffff;
+  border-bottom: 4px solid var(--amarillo);
+  z-index: 0;
+}
+
+/* Franja inferior */
+.reveal .slides > section::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 22px;
+  background: linear-gradient(
+    to bottom,
+    var(--azul) 0 40%,
+    var(--amarillo) 40% 60%,
+    var(--azul) 60% 100%
+  );
+}
+
+/* 2. TÍTULOS --------------------------------------------- */
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  font-family: "Poppins", "Helvetica Neue", Arial, sans-serif;
+  color: var(--azul);
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+
+.reveal h2 {
+  font-size: 1.5em;                /* ≈ 51 px */
+  font-weight: 700;
+  margin: 0 0 26px 0;
+}
+
+.reveal h3 {
+  font-size: 1.05em;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+}
+
+/* 3. TEXTO Y LISTAS -------------------------------------- */
+.reveal p {
+  font-size: 1em;
+  line-height: 1.4;
+  margin: 0 0 16px 0;
+  color: var(--texto);
+}
+
+.reveal ul,
+.reveal ol { margin: 0 0 16px 1em; }
+
+.reveal li {
+  font-size: 1em;
+  line-height: 1.35;
+  margin-bottom: 12px;
+  color: var(--texto);
+}
+
+.reveal strong { color: var(--azul); font-weight: 700; }
+.reveal em     { color: #a56a00; font-style: normal; font-weight: 500; }
+
+.reveal a { color: var(--azul); text-decoration: underline; }
+.reveal a:hover { color: var(--amarillo); }
+
+/* 4. PORTADA --------------------------------------------- */
+.reveal .slides > section.portada {
+  background-color: var(--azul);
+  padding-top: 230px !important;
+}
+
+.reveal section.portada h2 {
+  color: #ffffff;
+  font-size: 1.9em;
+  line-height: 1.2;
+  max-width: 1300px;
+  margin-bottom: 18px;
+}
+
+.reveal section.portada p {
+  color: #dfe6f1;
+  font-size: 0.95em;
+  margin-bottom: 8px;
+}
+
+.reveal section.portada .barra-oro {
+  width: 140px;
+  height: 8px;
+  background: var(--amarillo);
+  margin: 26px 0 34px 0;
+}
+
+.reveal section.portada strong { color: #ffffff; }
+
+/* 5. PREGUNTA CENTRAL ------------------------------------ */
+.reveal .pregunta-central {
+  background-color: var(--azul);
+  border-left: 12px solid var(--amarillo);
+  border-radius: 8px;
+  padding: 34px 44px;
+  margin: 10px 0 34px 0;
+}
+
+.reveal .pregunta-central p {
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 1.15em;
+  line-height: 1.35;
+  margin: 0;
+}
+
+/* 6. COLUMNAS -------------------------------------------- */
+.reveal .columns { display: flex; align-items: flex-start; gap: 40px; }
+.reveal .column  { padding: 0; }
+
+/* 7. TABLAS ---------------------------------------------- */
+.reveal table {
+  width: 100%;
+  margin: 10px auto 24px auto;
+  font-size: 0.95em;
+  border-collapse: collapse;
+  background-color: #ffffff;
+}
+
+.reveal table th {
+  background-color: var(--azul);
+  color: #ffffff;
+  padding: 14px 20px;
+  border: none;
+  font-weight: 700;
+}
+
+.reveal table td {
+  color: var(--texto);
+  padding: 13px 20px;
+  border-bottom: 1px solid #d5dce8;
+}
+
+.reveal table tbody tr:nth-child(even) { background-color: var(--azul-claro); }
+.reveal table tbody tr:nth-child(odd)  { background-color: #ffffff; }
+
+.reveal .regresion table td:last-child { text-align: right; font-weight: 700; }
+.reveal .regresion table th:last-child { text-align: right; }
+
+/* 8. ECUACIONES ------------------------------------------ */
+.reveal .math         { color: var(--azul); font-size: 0.95em; }
+.reveal .math.display { margin: 14px 0; }
+
+/* 9. GRÁFICOS -------------------------------------------- */
+.reveal .cell-output-display { width: 100%; text-align: center; margin: 0 auto; }
+.reveal .cell-output-display img {
+  display: block;
+  max-width: 100%;
+  max-height: 560px;
+  width: auto; height: auto;
+  margin: 0 auto;
+  border: none; box-shadow: none;
+}
+.reveal figure { margin: 0 auto; }
+.reveal figcaption { color: #5b6678; font-size: 0.5em; }
+
+/* 10. CAJAS DE DESTAQUE ---------------------------------- */
+.reveal .cifra {
+  background-color: var(--azul-claro);
+  border-left: 10px solid var(--amarillo);
+  border-radius: 6px;
+  padding: 18px 28px;
+  margin: 8px 0 18px 0;
+}
+.reveal .cifra p { margin: 0; color: var(--azul); font-weight: 500; }
+
+.reveal .conclusion-final {
+  background-color: var(--azul);
+  border-left: 12px solid var(--amarillo);
+  border-radius: 8px;
+  padding: 22px 32px;
+  margin-top: 26px;
+}
+.reveal .conclusion-final p {
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 0.95em;
+  margin: 0;
+}
+
+/* 11. PIE Y NÚMERO DE DIAPOSITIVA ------------------------ */
+.reveal .footer {
+  color: #5b6678;
+  font-size: 0.42em;
+  bottom: 30px;
+}
+.reveal .slide-number {
+  color: var(--azul);
+  background: transparent;
+  font-size: 0.5em;
+  bottom: 28px;
+}
+
+/* 12. ESPACIADO ------------------------------------------ */
+.reveal .slides section > :last-child { margin-bottom: 0; }
+.reveal .notes { color: var(--texto); }

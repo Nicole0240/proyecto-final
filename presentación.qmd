@@ -1,0 +1,271 @@
+---
+title: "Volumen comercializado y precios mayoristas de frutas y hortalizas"
+subtitle: "Proyecto final · Fundamentos de Programación para Análisis Económico"
+author: "Nicole Jara y María José Salinas"
+date: "2026-12-03"
+lang: es
+format:
+  revealjs:
+    theme: simple
+    css: estilos.css
+    title-slide: false
+    slide-number: true
+    embed-resources: true
+    footer: "Universidad de Concepción · Escuela de Administración y Negocios"
+    transition: fade
+    width: 1600
+    height: 900
+    center: false
+    margin: 0
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+
+```{r}
+#| label: setup
+#| include: false
+
+#' ============================================================
+#' Proyecto: Precios mayoristas de frutas y hortalizas - ODEPA
+#' Integrantes: Nicole Jara Lagos y María José Salinas
+#' ============================================================
+
+#' 1. Librerías
+library(dplyr)
+library(ggplot2)
+library(scales)
+
+#' 2. Colores institucionales
+azul <- "#223c6a"
+oro  <- "#e69b0a"
+
+#' 3. Formato chileno de números
+fmt <- function(x, d = 0) {
+  format(
+    round(x, d),
+    big.mark = ".",
+    decimal.mark = ",",
+    nsmall = d
+  )
+}
+
+#' 4. Cargar base de datos limpia
+odepa <- read.csv(
+  "data/processed/odepa_limpio.csv",
+  check.names = FALSE
+)
+
+#' 5. Seleccionar observaciones válidas
+odepa_resultados <- odepa |>
+  filter(
+    !is.na(Volumen),
+    !is.na(precio_promedio),
+    Volumen > 0,
+    precio_promedio > 0
+  )
+
+#' 6. Calcular cantidad de observaciones utilizadas
+n_observaciones <- nrow(odepa_resultados)
+
+#' 7. Cargar tabla de precios mensuales por subsector
+tabla_mensual_subsector <- read.csv(
+  "output/tablas/resultados_mensuales_subsector.csv",
+  check.names = FALSE
+)
+
+#' 8. Resultados de la regresión estimada en Stata 18
+b0 <- 28030.20
+b1 <- -0.8630
+error_volumen <- 0.0336
+error_constante <- 167.06
+r_cuadrado <- 0.0044
+
+#' 9. Calcular magnitud asociada a 100 unidades adicionales
+efecto_100 <- b1 * 100
+
+#' 10. Crear gráfico de evolución mensual de precios
+grafico_evolucion_precio <- ggplot(
+  tabla_mensual_subsector,
+  aes(
+    x = mes,
+    y = precio_mediana,
+    color = Subsector,
+    group = Subsector)) +
+  geom_line(linewidth = 1.4) +
+  geom_point(size = 3) +
+  scale_color_manual(values = c(azul, oro)) +
+  scale_y_continuous(
+    labels = label_comma(
+      big.mark = ".",
+      decimal.mark = ",")) +
+  labs(
+    x = "Mes",
+    y = "Precio mediano ($)",
+    color = "Subsector",
+    caption = "Fuente: elaboración propia con datos de ODEPA (2026).") +
+  theme_minimal(base_size = 20) +
+  theme(
+    axis.text.x = element_text(
+      angle = 45,
+      hjust = 1),
+    axis.title = element_text(color = azul),
+    legend.position = "top",
+    plot.caption = element_text(
+      hjust = 0,
+      size = 12,
+      color = "grey35"))
+
+#' 11. Guardar gráfico como imagen
+ggsave(
+  "output/figuras/grafico_evolucion_precio.png",
+  plot = grafico_evolucion_precio,
+  width = 12,
+  height = 5.4,
+  dpi = 300)
+
+```
+
+## La pregunta
+
+::: {.pregunta-central}
+¿Cómo se relaciona el volumen comercializado con el precio promedio mayorista de frutas y hortalizas en Chile?
+:::
+
+**Objetivo:** estimar esa relación con datos de ODEPA entre enero y noviembre de 2026 y analizar la magnitud de la asociación.
+
+::: {.notes}
+Nuestro proyecto busca analizar si existe una relación entre la cantidad de frutas y hortalizas comercializadas y su precio mayorista. Para ello utilizamos información de los mercados mayoristas de Chile.
+:::
+
+## Los datos y el modelo
+
+:::: {.columns}
+::: {.column width="46%"}
+
+**Fuente:** Oficina de Estudios y Políticas Agrarias (ODEPA).
+
+**Período:** 2 de enero al 13 de noviembre de 2026.
+
+**Observaciones:** `r fmt(n_observaciones)`
+
+**Variables:** volumen, precio promedio, producto, subsector y mercado.
+
+[Consultar fuente ODEPA](https://datos.odepa.gob.cl/dataset/precios-mayoristas-de-frutas-y-hortalizas/resource/580beca0-e87e-4dd4-9e8a-0bd92773f4a6)
+
+:::
+
+::: {.column width="54%"}
+
+**Modelo MCO**
+
+R se utilizó para preparar los datos y elaborar el gráfico, mientras que Stata 18 se utilizó para estimar la regresión.
+
+$$
+Precio_i = \beta_0 + \beta_1 Volumen_i + \varepsilon_i
+$$
+
+**Modelo estimado:**
+
+$$
+\widehat{Precio}_i = 28.030{,}20 - 0{,}8630 \, Volumen_i
+$$
+
+:::
+::::
+
+::: {.notes}
+Los datos provienen de ODEPA y abarcan desde el 2 de enero hasta el 13 de noviembre de 2026. Primero preparamos la información en R y luego estimamos el modelo en Stata 18, utilizando errores estándar robustos.
+:::
+
+## Los precios de frutas y hortalizas durante 2026
+
+```{r}
+#| echo: false
+#| output: asis
+
+knitr::include_graphics("output/figuras/grafico_evolucion_precio.png")
+
+cat('<p style="font-size:16px; margin-top: -10px; text-align:left;"><strong>Qué observamos:</strong> el gráfico permite comparar la evolución mensual de los precios medianos de frutas y de hortalizas y tubérculos durante el período analizado.</p>')
+```
+
+::: {.notes}
+Este gráfico muestra cómo evolucionan los precios medianos de ambos subsectores durante 2026. Permite observar sus diferencias y los cambios que presentan a lo largo de los meses. Es un análisis descriptivo que complementa nuestra pregunta de investigación.
+:::
+
+## Resultados de la regresión
+
+:::: {.columns}
+::: {.column width="48%"}
+
+::: {.regresion}
+
+| Indicador | Resultado |
+|:--|--:|
+| Coeficiente del volumen | −0,8630 |
+| Error estándar robusto | 0,0336 |
+| Valor p | < 0,001 |
+| Observaciones | `r fmt(n_observaciones)` |
+| R² | 0,0044 |
+
+:::
+
+:::
+
+::: {.column width="52%"}
+
+::: {.cifra}
+
+Cada unidad adicional de volumen se asocia con una disminución de **0,863 unidades** en el precio estimado.
+
+:::
+
+::: {.cifra}
+
+Por cada 100 unidades adicionales de volumen, la disminución estimada es de **`r fmt(abs(efecto_100), 2)` unidades** de precio.
+
+:::
+
+:::
+::::
+
+**Interpretación:** la relación es estadísticamente significativa, pero el R² de 0,44 % indica que el volumen explica una proporción muy pequeña de la variación de los precios.
+
+::: {.notes}
+El coeficiente del volumen es negativo, lo que indica una asociación inversa entre ambas variables. Además, el resultado es estadísticamente significativo. Sin embargo, el R² es de solo 0,44 %, por lo que el volumen explica muy poco de las diferencias observadas en los precios. Es importante recordar que esto representa una asociación y no una relación causal.
+:::
+
+## Conclusión y límites
+
+:::: {.columns}
+::: {.column width="50%"}
+
+### Lo que encontramos
+
+- Asociación negativa entre volumen y precio.
+- Relación estadísticamente significativa.
+- El volumen explica solo el 0,44 % de la variación de los precios.
+
+:::
+
+::: {.column width="50%"}
+
+### Limitaciones
+
+- Productos con distintas unidades de comercialización.
+- El modelo considera solo una variable explicativa.
+- Los precios también dependen de otros factores.
+- Noviembre incluye información hasta el día 13.
+
+:::
+::::
+
+::: {.conclusion-final}
+El volumen comercializado se asocia con precios algo menores, pero otros factores tienen mayor importancia para explicar sus variaciones.
+:::
+
+::: {.notes}
+Para concluir, encontramos una asociación negativa entre el volumen comercializado y los precios mayoristas. Sin embargo, esta relación es pequeña y existen otros factores que pueden influir en los precios. Por eso, nuestros resultados no permiten afirmar que un mayor volumen cause una disminución de los precios. Muchas gracias.
+:::
