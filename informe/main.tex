@@ -12,10 +12,8 @@
 \usepackage{tabularray}
 \usepackage{float}
 \usepackage[hidelinks]{hyperref}
-\usepackage{hyperref}
+
 \begin{document}
-
-
 
 \begin{center}
 
@@ -51,7 +49,7 @@ En esta investigación se analiza la relación entre el volumen comercializado y
 precios promedio mayoristas de frutas y hortalizas en Chile durante el periodo com-
 prendido entre enero y noviembre de 2026. Para ello, se utilizan datos provenientes
 de la Oficina de Estudios y Políticas Agrarias (ODEPA), con el propósito de describir
-el comportamiento de ambas variables e identificar posibles asociaciones entre ellas
+el comportamiento de ambas variables e identificar posibles asociaciones entre ellas.
 \end{minipage}
 
 \vfill
@@ -77,9 +75,8 @@ Diciembre de 2026
 
 \end{center}
 
-
 \newpage
-\section{Introduction}
+\section{Introducción}
 El comercio mayorista de frutas y hortalizas cumple
 un papel importante en el abastecimiento de alimentos,
 ya que permite conectar la producción agrícola con
@@ -114,14 +111,9 @@ Los datos utilizados en esta investigación provienen de la Oficina de Estudios 
 
 La información comprende el período entre el 2 de enero y el 13 de noviembre de 2026. La base de datos inicial contiene 163.400 observaciones y 15 variables, correspondientes a registros de comercialización de distintos productos y mercados mayoristas.
 
-
 La base de datos se encuentra disponible en formato CSV y
 puede consultarse en el siguiente enlace:
-
- \url{https://datos.odepa.gob.cl/dataset/precios-mayoristas-de-frutas-y-hortalizas/resource/580beca0-e87e-4dd4-9e8a-0bd92773f4a6}.
-{ODEPA - Precios mayoristas de frutas y hortalizas 2026}.
-
-
+\href{https://datos.odepa.gob.cl/dataset/precios-mayoristas-de-frutas-y-hortalizas/resource/580beca0-e87e-4dd4-9e8a-0bd92773f4a6}{ODEPA - Precios mayoristas de frutas y hortalizas 2026}.
 
 Para el análisis se consideran las siguientes variables:
 
@@ -134,7 +126,7 @@ Para el análisis se consideran las siguientes variables:
     \item \textbf{Mercado}: mercado mayorista donde se registra la comercialización.
 \end{itemize}
 
-Para preparar la base de datos, se excluyeron las observaciones con información faltante en las variables principales, fechas no válidas y registros con volúmenes o precios iguales o inferiores a cero. Después de este proceso, el análisis considera un total de [NÚMERO] observaciones.
+Para preparar la base de datos, se excluyeron las observaciones con información faltante en las variables principales, fechas no válidas y registros con volúmenes o precios iguales o inferiores a cero. Después de este proceso, el análisis considera un total de 163.400 observaciones.
 
 \newpage
 \section{Metodología}
@@ -177,7 +169,7 @@ La Tabla~\ref{tab:descriptivas} presenta las principales estadísticas descripti
     \caption{Estadísticas descriptivas del volumen y precio promedio}
     \label{tab:descriptivas}
     \small
-    \begin{tabular}{lrrrrrr}
+    \begin{tabular}{lrrrrr}
         \toprule
         Variable & Media & Mediana & Desv. estándar & Mínimo & Máximo \\
         \midrule
@@ -192,7 +184,6 @@ La Tabla~\ref{tab:descriptivas} presenta las principales estadísticas descripti
         \textit{Nota:} Elaboración propia a partir de datos de ODEPA.
     \end{minipage}
 \end{table}
-% Incorporar la tabla de estadísticas descriptivas.
 
 \subsection{Comparación de precios por subsector}
 Al comparar los resultados por subsector, se observa que las hortalizas y tubérculos concentran una mayor cantidad de observaciones, con 90.191 registros, mientras que las frutas presentan 73.209.
@@ -222,7 +213,6 @@ La Tabla~\ref{tab:subsector} presenta los resultados de esta comparación.
         \textit{Nota:} Elaboración propia a partir de datos de ODEPA.
     \end{minipage}
 \end{table}
-% Incorporar el gráfico de precios por subsector.
 
 \subsection{Evolución mensual de los precios}
 
@@ -233,9 +223,6 @@ La Figura~\ref{fig:evolucion} presenta la evolución mensual de los precios prom
     \caption{Evolución mensual de los precios mayoristas.}
     \label{fig:evolucion}
 \end{figure}
-
-% Incorporar el gráfico de evolución mensual.
-
 
 \subsection{Relación entre volumen y precio promedio}
 
@@ -251,18 +238,20 @@ La Tabla~\ref{tab:regresion} presenta los resultados de la estimación. El coefi
         \toprule
         Variable & Precio promedio \\
         \midrule
-        Volumen & Pendiente de resultados \\
-        Constante & Pendiente de resultados \\
+        Volumen & -0,8630$^{*}$ \\
+                & (0,0336) \\
+        Constante & 28.030,20$^{*}$ \\
+                  & (167,06) \\
         \midrule
-        Observaciones & Pendiente de resultados \\
-        $R^2$ & Pendiente de resultados \\
+        Observaciones & 163.400 \\
+        $R^2$ & 0,0044 \\
         \bottomrule
     \end{tabular}
 
     \vspace{0.2cm}
     \begin{minipage}{0.9\textwidth}
         \footnotesize
-        \textit{Nota:} Estimación mediante MCO con errores estándar robustos. Elaboración propia a partir de datos de ODEPA.
+        \textit{Nota:} Estimación mediante MCO con errores estándar robustos entre paréntesis. Elaboración propia a partir de datos de ODEPA. $^{*} p < 0,01$.
     \end{minipage}
 \end{table}
 
@@ -281,7 +270,6 @@ Los resultados muestran que existe una relación negativa entre el volumen comer
 
 La principal limitación del estudio es que los productos presentan distintas unidades de comercialización y el modelo no incorpora otros factores que pueden influir en los precios, como el tipo de producto, la calidad, la temporada y el mercado. Por lo tanto, los resultados permiten identificar una asociación entre las variables, pero no establecer una relación de causalidad.
 
-
 \newpage
 \section*{Declaración de autoría humana y uso de tecnologías digitales emergentes}
 
@@ -295,5 +283,4 @@ La principal limitación del estudio es que los productos presentan distintas un
     \item \textbf{Qué hizo el equipo:} Las integrantes realizaron el trabajo de análisis de los datos, ejecutaron los códigos en los programas correspondientes, revisaron los resultados, tomaron las decisiones metodológicas y elaboraron las conclusiones de la investigación.
 \end{itemize}
 
-\end{document}
 \end{document}
